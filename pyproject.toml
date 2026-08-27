@@ -1,0 +1,79 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "index-energia"
+version = "1.0.1"
+description = "SDK Python oficial para a API Index Energia Developers"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Index Energia" }]
+keywords = ["energia", "ONS", "CCEE", "PLD", "CMO"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Typing :: Typed",
+]
+dependencies = [
+    "httpx>=0.27,<1",
+    "pydantic>=2.7,<3",
+]
+
+[project.optional-dependencies]
+pandas = ["numpy>=1.26,<2.3", "pandas>=2.1,<3", "openpyxl>=3.1"]
+examples = [
+    "numpy>=1.26,<2.3",
+    "pandas>=2.1,<3",
+    "openpyxl>=3.1",
+    "matplotlib>=3.8,<4",
+]
+dev = [
+    "build>=1.2",
+    "matplotlib>=3.8,<4",
+    "mypy>=1.11",
+    "numpy>=1.26,<2.3",
+    "pandas>=2.1,<3",
+    "pandas-stubs>=2.2,<3",
+    "openpyxl>=3.1",
+    "pytest>=8.2",
+    "pytest-cov>=5",
+    "ruff>=0.6",
+    "twine>=5.1",
+]
+
+[project.urls]
+Documentation = "https://developers.indexenergia.com.br/docs"
+Homepage = "https://developers.indexenergia.com.br"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/index_energia"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+files = ["src", "tests", "examples"]
+
+[tool.pytest.ini_options]
+addopts = "--strict-config --strict-markers"
+testpaths = ["tests"]
+pythonpath = ["examples"]
+
+[tool.coverage.run]
+branch = true
+source = ["index_energia"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true

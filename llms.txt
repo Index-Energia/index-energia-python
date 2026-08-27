@@ -1,0 +1,9 @@
+# Index Energia Python SDK
+
+> Typed Python SDK for the Index Energia Developers API.
+
+- [README](README.md): installation and usage
+- [AI context](docs/AI_CONTEXT.md): compact machine-oriented project facts
+- [Architecture](docs/ARCHITECTURE.md): code organization and boundaries
+- [API reference](docs/API_REFERENCE.md): public endpoint methods
+- [Versioning](docs/VERSIONING.md): package and endpoint version policy
